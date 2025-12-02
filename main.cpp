@@ -29,9 +29,12 @@ std::vector<std::string> add_words(const std::string& filename) {
 }
 
 std::string pick_word(std::vector<std::string> words) {
+    std::string picked_word{};
     std::mt19937 rng(std::random_device{}());
     std::uniform_int_distribution<std::size_t> dist(0, words.size() - 1);
-    return words[dist(rng)];
+    picked_word = words[dist(rng)];
+    for (auto &c : picked_word) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    return picked_word;
 }
 
 void print_coloured(const std::array<Mark, 5>& marks, std::string& guess) {
