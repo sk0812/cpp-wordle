@@ -102,6 +102,8 @@ int main() {
                 return 1;
             }
 
+            for (auto &ch : guess) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+
             if (guess.size() != 5) {
                 std::cout << "Word must be exactly 5 letters.\n";
                 continue;
@@ -117,7 +119,6 @@ int main() {
             }
 
             if (std::find(words.begin(), words.end(), guess) != words.end()) {
-                for (auto &ch : guess) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
                 break;
             } else {
                 std::cout << guess << " is not a real word!\n";
